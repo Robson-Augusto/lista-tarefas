@@ -20,6 +20,8 @@ taskInput.focus() // começar com foco no input
 class Task{
     constructor(task, startDate, dueDate){
 
+        console.log(task, startDate, dueDate)
+
         this.task = task
         this.state = false
         this.startDate = startDate
@@ -319,9 +321,8 @@ form.addEventListener("submit", (e)=> {
     
     console.log(dueDate)
 
-    if(nameTask.length !== 0 && typeof nameTask === "string"){
+    if(nameTask.length !== 0 && typeof nameTask === "string" && startDate && dueDate && new Date(startDate) <= new Date(dueDate)){
         const newTask = new Task(nameTask, startDate, dueDate)
-
         newTasksList.addTask(newTask)
         form.reset()
         taskInput.focus()
